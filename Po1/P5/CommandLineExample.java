@@ -1,24 +1,35 @@
 public class CommandLineExample {
-    /*
-     * Program contoh penerimaan command line argument
-     * Bhaskoro Prayoga U
-     */
     public static void main(String[] args) {
-        // Jika tidak ada argumen yang diberikan
-        if (args.length == 0) {
-            System.out.println("Tidak ada argumen diberikan.");
-            System.out.println("Coba jalankan: java CommandLineExample Budi 20");
+
+        if (args.length < 2) {
+            System.out.println("Masukkan dua angka sebagai argumen!");
             return;
         }
 
-        System.out.println("Jumlah argumen : " + args.length);
-        System.out.println("Daftar argumen :");
-        for (int i = 0; i < args.length; i++) {
-            System.out.println("  args[" + i + "] = " + args[i]);
+        double a = Double.parseDouble(args[0]);
+        double b = Double.parseDouble(args[1]);
+
+        double sum = a + b;
+        double difference = a - b;
+        double product = a * b;
+
+        System.out.println("sum = " + formatNumber(sum));
+        System.out.println("difference = " + formatNumber(difference));
+        System.out.println("product = " + formatNumber(product));
+
+        if (b != 0) {
+            double quotient = a / b;
+            System.out.println("quotient = " + formatNumber(quotient));
+        } else {
+            System.out.println("quotient = tidak terdefinisi (pembagian dengan nol)");
+        }
+    }
+
+    private static String formatNumber(double value) {
+        if (value == (long) value) {
+            return Long.toString((long) value);
         }
 
-        // Contoh penggunaan argumen lebih lanjut
-        String nama = args[0];
-        System.out.println("\nHalo, " + nama + "!");
+        return Double.toString(value);
     }
 }
