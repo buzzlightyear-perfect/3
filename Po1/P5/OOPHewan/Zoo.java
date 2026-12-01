@@ -47,15 +47,18 @@ public class Zoo {
         lion1.cetakInformasi();
         lion1.mengaum();
         lion2.cetakInformasi();
+        lion2.berburu();
 
         System.out.println("\n=== HORSE ===");
         horse1.cetakInformasi();
         horse1.berlari();
         horse2.cetakInformasi();
+        horse2.makan();
 
         System.out.println("\n=== KANGOROO ===");
         kangoroo1.cetakInformasi();
         kangoroo1.melompat();
         kangoroo2.cetakInformasi();
+        kangoroo2.makan();
     }
 }

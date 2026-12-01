@@ -1,4 +1,4 @@
-package module5;
+package oop;
 
 public class Point {
     public int x;

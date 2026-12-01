@@ -1,4 +1,4 @@
-package module5;
+package oop;
 
 public class PointTest {
     public static void main(String[] args) {

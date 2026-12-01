@@ -1,6 +1,6 @@
 package OOP;
 
-public class TestPerson {
+public class PersonMain {
     public static void main (String[] args){
 
         Person dokter = new Person();

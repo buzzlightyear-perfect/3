@@ -1,4 +1,4 @@
-package OOPHewan;
+
 import java.awt.Color;
 
 public class Kucing {
@@ -27,8 +27,8 @@ public class Kucing {
         return statusJinak;
     }
 
-    public void dilepas() {
-        majikan = " ";
+    public void dilepas(String l) {
+        majikan = l;
         statusJinak = false;
     }
 }
