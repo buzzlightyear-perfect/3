@@ -28,6 +28,15 @@ class MahasiswaSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'nim' => '2550081109',
+                'nama' => 'Bhaskoro Prayoga',
+                'email' => 'bhaskoro@unjani.com',
+                'jurusan' => 'Informatika',
+                'alamat' => 'Jl. Gatot Subroto No. 45, Bandung',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }
