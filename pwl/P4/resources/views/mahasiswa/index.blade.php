@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Daftar Mahasiswa')
-
 @section('content')
+{{ $daftar_mhs->links() }}
     <h3>Data Mahasiswa Terdaftar</h3>
 
     <table border="1" cellpadding="8" cellspacing="0" width="100%">
