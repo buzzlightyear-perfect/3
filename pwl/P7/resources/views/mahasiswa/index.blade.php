@@ -14,15 +14,17 @@
         <th>Alamat</th>
         <th>Aksi</th>
     </tr>
-    @forelse ($daftar_mhs as $index => $mhs)
+    @forelse ($daftar_mhs as $mhs)
     <tr>
-        <td>{{ $daftar_mhs->firstItem() + $index }}</td>
+        <td>{{ $loop->iteration }}</td>
         <td>{{ $mhs->nim }}</td>
         <td>{{ $mhs->nama }}</td>
         <td>{{ $mhs->email }}</td>
         <td>{{ $mhs->jurusan->nama_jurusan ?? 'Belum Ditentukan' }}</td>
         <td>{{ $mhs->alamat }}</td>
         <td>
+            <a href="{{ route('mahasiswa.show', $mhs->id) }}">Detail</a> |
+            <a href="{{ route('krs.index', $mhs->id) }}">KRS</a> |
             <a href="{{ route('mahasiswa.edit', $mhs->id) }}">Edit</a> |
             <form action="{{ route('mahasiswa.destroy', $mhs->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Hapus data ini?')">
                 @csrf
@@ -38,5 +40,4 @@
     @endforelse
 </table>
 
-{{ $daftar_mhs->links() }}
 @endsection

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KrsController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,7 +22,7 @@ Route::get('/info-kampus', function () {
 });
 
 Route::get('/salam/{nama?}', function ($nama = 'Mahasiswa') {
-    return 'Halo, Selamat Belajar ' . htmlspecialchars($nama) . '!';
+    return 'Halo, Selamat Belajar '.htmlspecialchars($nama).'!';
 });
 
 Route::get('/tentang-laboratorium-web', function () {
@@ -44,4 +45,9 @@ Route::prefix('akademik')->name('akademik.')->group(function () {
     })->name('nilai');
 });
 
-Route::resource('mahasiswa', MahasiswaController::class)->except('show');
+Route::get('/krs/{mahasiswa}', [KrsController::class, 'index'])
+    ->name('krs.index');
+Route::post('/krs/{mahasiswa}', [KrsController::class, 'store'])
+    ->name('krs.store');
+
+Route::resource('mahasiswa', MahasiswaController::class);

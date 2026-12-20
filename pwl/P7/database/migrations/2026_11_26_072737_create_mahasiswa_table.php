@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('nim', 15)->unique();
             $table->string('nama', 100);
             $table->string('email', 100)->unique();
-            $table->string('jurusan', 50);
             $table->text('alamat')->nullable();
             $table->timestamps();
         });

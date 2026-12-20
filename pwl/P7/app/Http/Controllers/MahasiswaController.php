@@ -8,12 +8,20 @@ use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    // Menampilkan data dengan pagination + Eager Loading relasi jurusan
+    // Menampilkan data dengan Eager Loading relasi jurusan
     public function index()
     {
-        $daftar_mhs = Mahasiswa::with('jurusan')->latest()->paginate(5);
+        $daftar_mhs = Mahasiswa::with('jurusan')->latest()->get();
 
         return view('mahasiswa.index', compact('daftar_mhs'));
+    }
+
+    public function show($id)
+    {
+        $mahasiswa = Mahasiswa::with(['jurusan', 'profil', 'mataKuliah'])
+            ->findOrFail($id);
+
+        return view('mahasiswa.show', compact('mahasiswa'));
     }
 
     public function create()
@@ -53,7 +61,7 @@ class MahasiswaController extends Controller
 
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
-            'email' => 'required|email|unique:mahasiswa,email,' . $mahasiswa->id,
+            'email' => 'required|email|unique:mahasiswa,email,'.$mahasiswa->id,
             'jurusan_id' => 'nullable|exists:jurusan,id',
             'alamat' => 'nullable|string',
         ]);

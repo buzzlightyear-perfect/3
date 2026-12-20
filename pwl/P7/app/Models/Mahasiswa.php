@@ -23,4 +23,16 @@ class Mahasiswa extends Model
     {
         return $this->belongsTo(Jurusan::class, 'jurusan_id', 'id');
     }
+
+    public function profil()
+    {
+        return $this->hasOne(ProfilMahasiswa::class, 'mahasiswa_id', 'id');
+    }
+
+    public function mataKuliah()
+    {
+        return $this->belongsToMany(MataKuliah::class, 'mahasiswa_mata_kuliah')
+            ->withPivot('nilai_huruf')
+            ->withTimestamps();
+    }
 }

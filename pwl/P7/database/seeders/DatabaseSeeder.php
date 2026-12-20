@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,7 +18,9 @@ class DatabaseSeeder extends Seeder
             JurusanSeeder::class,
             MahasiswaSeeder::class,
             MataKuliahSeeder::class,
+            ProfilMahasiswaSeeder::class,
             RelasiSeeder::class,
+            KrsSeeder::class,
         ]);
     }
 }
