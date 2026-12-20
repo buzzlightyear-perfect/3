@@ -9,15 +9,18 @@ class Mahasiswa extends Model
 {
     use HasFactory;
 
-    // Nama tabel yang terkait dengan model
     protected $table = 'mahasiswa';
 
-    // Kolom yang dapat diisi secara massal
     protected $fillable = [
         'nim',
         'nama',
         'email',
-        'jurusan',
+        'jurusan_id',
         'alamat',
     ];
+
+    public function jurusan()
+    {
+        return $this->belongsTo(Jurusan::class, 'jurusan_id', 'id');
+    }
 }

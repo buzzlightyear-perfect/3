@@ -20,10 +20,6 @@ Route::get('/info-kampus', function () {
     ];
 });
 
-Route::get('/mahasiswa/{nim}', function ($nim) {
-    return 'Profil Mahasiswa dengan NIM: ' . htmlspecialchars($nim);
-})->whereNumber('nim');
-
 Route::get('/salam/{nama?}', function ($nama = 'Mahasiswa') {
     return 'Halo, Selamat Belajar ' . htmlspecialchars($nama) . '!';
 });

@@ -20,7 +20,7 @@
         <td>{{ $mhs->nim }}</td>
         <td>{{ $mhs->nama }}</td>
         <td>{{ $mhs->email }}</td>
-        <td>{{ $mhs->jurusan }}</td>
+        <td>{{ $mhs->jurusan->nama_jurusan ?? 'Belum Ditentukan' }}</td>
         <td>{{ $mhs->alamat }}</td>
         <td>
             <a href="{{ route('mahasiswa.edit', $mhs->id) }}">Edit</a> |

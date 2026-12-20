@@ -22,13 +22,14 @@
         @error('email') <span style="color: red;">{{ $message }}</span> @enderror
     </p>
     <p>
-        <label for="jurusan">Program Studi</label><br>
-        <select id="jurusan" name="jurusan" required>
-            @foreach (['Informatika', 'Sistem Informasi', 'Teknik Elektro'] as $jurusan)
-                <option value="{{ $jurusan }}" {{ old('jurusan', $mahasiswa->jurusan) == $jurusan ? 'selected' : '' }}>{{ $jurusan }}</option>
+        <label for="jurusan_id">Jurusan</label><br>
+        <select id="jurusan_id" name="jurusan_id">
+            <option value="">-- Pilih Jurusan --</option>
+            @foreach ($daftar_jurusan as $j)
+                <option value="{{ $j->id }}" {{ old('jurusan_id', $mahasiswa->jurusan_id) == $j->id ? 'selected' : '' }}>{{ $j->nama_jurusan }}</option>
             @endforeach
         </select>
-        @error('jurusan') <span style="color: red;">{{ $message }}</span> @enderror
+        @error('jurusan_id') <span style="color: red;">{{ $message }}</span> @enderror
     </p>
     <p>
         <label for="alamat">Alamat</label><br>

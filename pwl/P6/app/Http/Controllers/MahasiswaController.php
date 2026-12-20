@@ -2,22 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Jurusan;
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    // Menampilkan data dengan pagination
+    // Menampilkan data dengan pagination + eager loading relasi jurusan
     public function index()
     {
-        $daftar_mhs = Mahasiswa::latest()->paginate(5);
+        $daftar_mhs = Mahasiswa::with('jurusan')->latest()->paginate(5);
 
         return view('mahasiswa.index', compact('daftar_mhs'));
     }
 
     public function create()
     {
-        return view('mahasiswa.create');
+        $daftar_jurusan = Jurusan::orderBy('nama_jurusan')->get();
+
+        return view('mahasiswa.create', compact('daftar_jurusan'));
     }
 
     public function store(Request $request)
@@ -26,7 +29,7 @@ class MahasiswaController extends Controller
             'nim' => 'required|unique:mahasiswa,nim|numeric',
             'nama' => 'required|string|max:100',
             'email' => 'required|email|unique:mahasiswa,email',
-            'jurusan' => 'required|string',
+            'jurusan_id' => 'nullable|exists:jurusan,id',
             'alamat' => 'nullable|string',
         ]);
 
@@ -36,21 +39,19 @@ class MahasiswaController extends Controller
             ->with('success', 'Mahasiswa berhasil ditambahkan!');
     }
 
-    public function edit($id)
+    public function edit(Mahasiswa $mahasiswa)
     {
-        $mahasiswa = Mahasiswa::findOrFail($id);
+        $daftar_jurusan = Jurusan::orderBy('nama_jurusan')->get();
 
-        return view('mahasiswa.edit', compact('mahasiswa'));
+        return view('mahasiswa.edit', compact('mahasiswa', 'daftar_jurusan'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Mahasiswa $mahasiswa)
     {
-        $mahasiswa = Mahasiswa::findOrFail($id);
-
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
             'email' => 'required|email|unique:mahasiswa,email,' . $mahasiswa->id,
-            'jurusan' => 'required|string',
+            'jurusan_id' => 'nullable|exists:jurusan,id',
             'alamat' => 'nullable|string',
         ]);
 
@@ -60,10 +61,8 @@ class MahasiswaController extends Controller
             ->with('success', 'Data berhasil diperbarui!');
     }
 
-    public function destroy($id)
+    public function destroy(Mahasiswa $mahasiswa)
     {
-        $mahasiswa = Mahasiswa::findOrFail($id);
-
         $mahasiswa->delete();
 
         return redirect()->route('mahasiswa.index')

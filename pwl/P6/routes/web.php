@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BukuController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,3 +50,4 @@ Route::prefix('akademik')->name('akademik.')->group(function () {
 });
 
 Route::resource('mahasiswa', MahasiswaController::class)->except('show');
+Route::resource('buku', BukuController::class)->except('show');

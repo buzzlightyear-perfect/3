@@ -17,7 +17,13 @@ class Mahasiswa extends Model
         'nim',
         'nama',
         'email',
-        'jurusan',
+        'jurusan_id',
         'alamat',
     ];
+
+    // Mahasiswa milik satu jurusan
+    public function jurusan()
+    {
+        return $this->belongsTo(Jurusan::class, 'jurusan_id', 'id');
+    }
 }

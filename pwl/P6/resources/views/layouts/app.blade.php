@@ -21,7 +21,6 @@
 </main>
 <footer>
     <hr>
-    <p>&copy; 2024 Laboratorium Teknologi Web - Universitas Jenderal Achmad Yani</p>
 </footer>
 </body>
 </html>
