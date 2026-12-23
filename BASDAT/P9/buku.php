@@ -37,6 +37,9 @@
                 </tr>";
 
         while ($row = mysqli_fetch_assoc($result)) {
+            $id = $row['buku_id'];
+            $konfirmasi = "return confirm(\"Apakah Anda yakin ingin menghapus buku ini?\")";
+
             echo "<tr>
                     <td>{$row['buku_id']}</td>
                     <td>{$row['judul_buku']}</td>
@@ -44,8 +47,9 @@
                     <td>{$row['tahun_terbit']}</td>
                     <td>{$row['nama_kategori']}</td>
                     <td>
-                        <a href='update_buku.php?id={$row['buku_id']}'>Update</a> |
-                        <a href='hapus_buku.php?id={$row['buku_id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus buku ini?\")'>Hapus</a>
+                        <a href='update_buku.php?id=" . $id . "'>Update</a> |
+                        <a href='hapus_buku.php?id=" . $id . "'
+                           onclick='$konfirmasi'>Hapus</a>
                     </td>
                   </tr>";
         }

@@ -68,6 +68,9 @@
               </tr>";
 
         while ($row = mysqli_fetch_assoc($result)) {
+            $id = $row['anggota_id'];
+            $konfirmasi = "return confirm(\"Apakah Anda yakin ingin menghapus anggota ini?\")";
+
 
             echo "<tr>
                     <td>" . $row['anggota_id'] . "</td>
@@ -76,8 +79,9 @@
                     <td>" . $row['jenis_kelamin'] . "</td>
                     <td>" . $row['no_hp'] . "</td>
                     <td>
-                        <a href='update_anggota.php?id=" . $row['anggota_id'] . "'>Update</a> |
-                        <a href='hapus_anggota.php?id=" . $row['anggota_id'] . "' onclick='return confirm(\"Apakah Anda yakin ingin menghapus anggota ini?\")'>Hapus</a>
+                        <a href='update_anggota.php?id=" . $id . "'>Update</a> |
+                        <a href='hapus_anggota.php?id=" . $id . "'
+                           onclick='$konfirmasi'>Hapus</a>
                     </td>
                   </tr>";
         }

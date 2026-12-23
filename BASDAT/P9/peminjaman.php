@@ -47,6 +47,9 @@
                 </tr>";
 
         while ($row = mysqli_fetch_assoc($result)) {
+            $id = $row['peminjaman_id'];
+            $konfirmasi = "return confirm(\"Apakah Anda yakin ingin menghapus data peminjaman ini?\")";
+
             echo "<tr>
                     <td>{$row['peminjaman_id']}</td>
                     <td>{$row['nama_anggota']}</td>
@@ -55,8 +58,9 @@
                     <td>{$row['tanggal_peminjaman']}</td>
                     <td>{$row['tanggal_pengembalian']}</td>
                     <td>
-                        <a href='update_peminjaman.php?id={$row['peminjaman_id']}'>Update</a> |
-                        <a href='hapus_peminjaman.php?id={$row['peminjaman_id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data peminjaman ini?\")'>Hapus</a>
+                        <a href='update_peminjaman.php?id=" . $id . "'>Update</a> |
+                        <a href='hapus_peminjaman.php?id=" . $id . "'
+                           onclick='$konfirmasi'>Hapus</a>
                     </td>
                   </tr>";
         }

@@ -27,12 +27,16 @@
                 </tr>";
 
         while ($row = mysqli_fetch_assoc($result)) {
+            $id = $row['kategori_id'];
+            $konfirmasi = "return confirm(\"Apakah Anda yakin ingin menghapus kategori ini?\")";
+
             echo "<tr>
                     <td>{$row['kategori_id']}</td>
                     <td>{$row['nama_kategori']}</td>
                     <td>
-                        <a href='update_kategori_buku.php?id={$row['kategori_id']}'>Update</a> |
-                        <a href='hapus_kategori_buku.php?id={$row['kategori_id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus kategori ini?\")'>Hapus</a>
+                        <a href='update_kategori_buku.php?id=" . $id . "'>Update</a> |
+                        <a href='hapus_kategori_buku.php?id=" . $id . "'
+                           onclick='$konfirmasi'>Hapus</a>
                     </td>
                   </tr>";
         }
