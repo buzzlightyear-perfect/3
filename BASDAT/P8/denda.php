@@ -14,15 +14,15 @@
 
     // Query JOIN data denda
     $sql = "SELECT
-                tabel_denda.denda_id,
+                tabel_dneda.denda_id,
                 tabel_peminjaman.peminjaman_id,
-                user.nama_anggota,
-                tabel_denda.jumlah_denda
-            FROM tabel_denda
+                tabel_anggota.nama_anggota,
+                tabel_dneda.jumlah_denda
+            FROM tabel_dneda
             INNER JOIN tabel_peminjaman
-                ON tabel_denda.peminjaman_id = tabel_peminjaman.peminjaman_id
-            INNER JOIN user
-                ON tabel_peminjaman.anggota_id = user.anggota_id";
+                ON tabel_dneda.peminjaman_id = tabel_peminjaman.peminjaman_id
+            INNER JOIN tabel_anggota
+                ON tabel_peminjaman.anggota_id = tabel_anggota.anggota_id";
 
     $result = mysqli_query($koneksi, $sql);
 

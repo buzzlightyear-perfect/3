@@ -12,7 +12,7 @@
     <?php
     include 'koneksi.php';
 
-    $sql = "SELECT * FROM table_petugas";
+    $sql = "SELECT * FROM tabel_petugas";
     $result = mysqli_query($koneksi, $sql);
 
     if (mysqli_num_rows($result) > 0) {

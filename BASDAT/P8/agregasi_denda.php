@@ -19,7 +19,7 @@
                 AVG(jumlah_denda) AS rata_rata,
                 MAX(jumlah_denda) AS denda_terbesar,
                 MIN(jumlah_denda) AS denda_terkecil
-            FROM tabel_denda";
+            FROM tabel_dneda";
 
     $result = mysqli_query($koneksi, $sql);
 

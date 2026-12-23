@@ -15,18 +15,18 @@
     // Query JOIN data peminjaman
     $sql = "SELECT
                 tabel_peminjaman.peminjaman_id,
-                user.nama_anggota,
+                tabel_anggota.nama_anggota,
                 buku.judul_buku,
-                table_petugas.nama_petugas,
+                tabel_petugas.nama_petugas,
                 tabel_peminjaman.tanggal_peminjaman,
-                tabel_peminjaman.tanggal_pengembaliaan
+                tabel_peminjaman.tanggal_pengembalian
             FROM tabel_peminjaman
-            INNER JOIN user
-                ON tabel_peminjaman.anggota_id = user.anggota_id
+            INNER JOIN tabel_anggota
+                ON tabel_peminjaman.anggota_id = tabel_anggota.anggota_id
             INNER JOIN buku
                 ON tabel_peminjaman.buku_id = buku.buku_id
-            INNER JOIN table_petugas
-                ON tabel_peminjaman.petugas_id = table_petugas.petugas_id";
+            INNER JOIN tabel_petugas
+                ON tabel_peminjaman.petugas_id = tabel_petugas.petugas_id";
 
     $result = mysqli_query($koneksi, $sql);
 
@@ -48,7 +48,7 @@
                     <td>{$row['judul_buku']}</td>
                     <td>{$row['nama_petugas']}</td>
                     <td>{$row['tanggal_peminjaman']}</td>
-                    <td>{$row['tanggal_pengembaliaan']}</td>
+                    <td>{$row['tanggal_pengembalian']}</td>
                   </tr>";
         }
 
